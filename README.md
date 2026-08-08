@@ -22,14 +22,12 @@ specification to post-route sign-off.*
 
 - [About](#about)
 - [Featured Project — LOTUS OMNI](#featured-project--lotus-omni)
-- [Timing-Closure Case Study](#timing-closure-case-study)
+- [Technical Skills](#technical-skills)
 - [Breadth of Work](#breadth-of-work)
-- [Skills Matrix](#skills-matrix)
 - [Design & Verification Philosophy](#design--verification-philosophy)
 - [Toolchain](#toolchain)
 - [Journey](#journey)
 - [Currently Exploring](#currently-exploring)
-- [Contact](#contact)
 
 ---
 
@@ -53,23 +51,19 @@ A 4-wide superscalar **out-of-order RISC-V (RV64I)** processor fused with a dual
 prediction, a 3-level cache hierarchy, and a congestion-aware **2-D mesh NoC** —
 implemented and **timing-closed @ 80 MHz** on a Xilinx Artix-7 FPGA.
 
-**Microarchitecture at a glance**
-
 | Subsystem | Implementation |
 |---|---|
 | Front-end | 16-wide fetch · L1I · TAGE (bimodal + T1–T3 + BTB + GHR-snapshot FIFO) |
-| Out-of-order core | Checkpointed renamer (8 snapshots) · partitioned RS · 32-entry ROB · 128×64b 8R/4W PRF |
-| Execution | 4 issue ports: ALU · Branch · AGU/LSQ · Tensor/CSR, 4-port CDB |
+| OoO core | Checkpointed renamer (8 snapshots) · partitioned RS · 32-entry ROB · 128×64b 8R/4W PRF |
+| Execution | 4 issue ports: ALU · Branch · AGU/LSQ · Tensor/CSR · 4-port CDB |
 | Memory | L1I + write-back L1D (full 512-bit line) + PLRU L2 · stride prefetcher |
 | Tensor | Dual 8×8 outer-product systolic arrays (BF16+INT8) · 2:4 sparsity · CPU-priority arbiter |
 | Interconnect | 5-port XY-mesh NoC · credit-based flow gates · PID throttle |
 
-**Verified results (post-route)**
-
-| Metric | Value |
+| Result | Value |
 |---|---|
-| Timing | WNS **+0.141 ns** · WHS +0.020 ns · **0 failing / 157,103 endpoints** |
-| Tensor | 8×8 MATMUL **PASS 64/64** (self-checking simulation) |
+| Timing | WNS **+0.141 ns** · **0 failing / 157,103 endpoints** |
+| Tensor | 8×8 MATMUL **PASS 64/64** (self-checking) |
 | Resources | 55.4k LUT · 38.2k FF · 17 BRAM · 64 DSP · **0 latches** |
 
 🔗 [Repository](https://github.com/Sanuka-cmd-net/lotus-omni) ·
@@ -77,19 +71,49 @@ implemented and **timing-closed @ 80 MHz** on a Xilinx Artix-7 FPGA.
 
 ---
 
-## Timing-Closure Case Study
+## Technical Skills
 
-A documented campaign took LOTUS OMNI from deeply negative slack to timing-closed:
+### RTL & Digital Design
+- Large-scale **SystemVerilog** RTL: 30+ module SoC integration, parameterised & reusable IP
+- Synchronous FSM design, deep pipelining, hazard detection & resolution
+- **Latch-free, reset-disciplined, synthesis-clean** coding; CDC-free single-clock design
+- Multi-port RAMs (BRAM / LUTRAM / distributed), register-file design, FIFO/skid-buffer design
 
-| Stage | WNS (ns) | Dominant fix |
-|---|---|---|
-| Baseline | −7.019 | PRF combinational priority arbitration |
-| +PRF | −4.304 | Registered one-hot grant arbitration |
-| +ALU | −3.345 | EX1/EX2 pipeline split (register the operands) |
-| +Renamer/TAGE | −2.282 | Renamer output registration · pipelined TAGE training |
-| +RS | −1.739 | Pure-arithmetic occupancy (removed comparator clamps) |
-| +ROB/PMU/LSQ | −0.952 | Registered CDB→ROB · counter pipelining · registered drain |
-| **Final** | **+0.141** | Tensor subsystem + L1D full-line absorbed, still positive |
+### CPU Microarchitecture
+- **Superscalar out-of-order**: register renaming (RAT + free-list + checkpoints), reservation
+  stations, reorder buffer, physical register files, Common Data Bus broadcast
+- **Branch prediction**: TAGE geometric-history tables, BTB, GHR management, single-cycle
+  mispredict recovery via checkpointing
+- **Memory subsystems**: load-store queues, store-to-load forwarding (CAM), write-back /
+  write-allocate caches, PLRU replacement, stride prefetching, misalignment & exception handling
+
+### AI / Tensor Acceleration
+- **Systolic arrays**: outer-product broadcast & weight-stationary dataflows, local accumulation
+- **Numeric formats**: BF16 (exponent/mantissa pipeline, overflow/underflow/normalisation),
+  INT8 with AI-saturation; saturating MAC datapaths
+- **Structured sparsity** (2:4, NVIDIA-style) with metadata encoding; GEMM tiling & orchestration
+  FSMs; background DMA / memory arbitration
+
+### Interconnect & Networks-on-Chip
+- 2-D mesh **XY dimension-ordered routing** (deadlock-free), flit-based (HEAD/BODY/TAIL) protocols
+- Arbitration: fixed-priority, round-robin, one-hot; **credit-based flow control**
+- Congestion monitoring & **PID-style global throttling** (QoS)
+
+### Arithmetic & Datapath Engineering
+- Adders / multipliers / sequential shift-subtract **dividers**; saturating accumulators
+- **DSP48 mapping & packing** (synchronous reset for SR inference); pipelined arithmetic for
+  timing closure; operand isolation for low power
+
+### Verification & Quality
+- **Self-checking testbenches** with automated pass/fail; directed + concurrent scalar/tensor tests
+- **SystemVerilog Assertions / formal-style protocol proofs** (mutex, no-stale-data, handshake)
+- Report-driven sign-off: synthesis, utilisation, DRC, timing-summary review
+
+### Implementation & Timing Closure
+- Vivado **synthesis → place-and-route → STA**; OOC methodology
+- Closure techniques: pipeline-register insertion, arithmetic decoupling, **registered
+  arbitration**, critical-path budgeting
+- Resource inference control (BRAM vs LUTRAM vs DSP), XDC constraints, latch/lint cleanup
 
 ---
 
@@ -103,19 +127,6 @@ A documented campaign took LOTUS OMNI from deeply negative slack to timing-close
 | Memory | L1/L2 caches · write-back policies · prefetchers · arbiters |
 | Verification | Self-checking testbenches · SVA/formal assertions |
 | Implementation | Synthesis · P&R · STA · timing closure · DSP/BRAM/LUTRAM inference |
-
----
-
-## Skills Matrix
-
-| Category | Skills |
-|---|---|
-| **HDL** | SystemVerilog (RTL + testbench + SVA) |
-| **Microarchitecture** | OoO execution · register renaming · branch prediction · memory hierarchy · NoC |
-| **Arithmetic** | Saturating MAC · BF16 exp/mantissa pipelines · sequential dividers |
-| **Timing** | STA · pipeline-register insertion · arithmetic decoupling · registered arbitration |
-| **ASIC-portable style** | Synchronous resets · reset-free SRAM · one-hot arbitration · latch-free coding |
-| **Tools** | Vivado (synth/P&R/STA) · XSim · Git/GitHub · Mermaid/draw.io |
 
 ---
 
@@ -141,7 +152,7 @@ Git / GitHub · Mermaid & draw.io for architecture documentation
 |---|---|
 | 2025 | Began self-study of RISC-V ISA and digital design |
 | 2025–26 | Built front-end, OoO back-end, memory hierarchy, tensor subsystem |
-| 2026 | Timing-closure campaign (−7.019 → +0.141 ns) · tensor verified 64/64 |
+| 2026 | Timing-closed @ 80 MHz · tensor verified 64/64 |
 | 2026 | Open-sourced LOTUS OMNI with full documentation and reports |
 
 ---
@@ -154,11 +165,7 @@ Git / GitHub · Mermaid & draw.io for architecture documentation
 
 ---
 
-## Contact
 
-- **Email:** ______________________
-- **LinkedIn:** ______________________
-- **Portfolio:** ______________________
 
 <div align="center">
 
