@@ -154,12 +154,6 @@ Git / GitHub · Mermaid & draw.io for architecture documentation
 
 ---
 
-## Contact
-
-- **Email:** ______________________
-- **LinkedIn:** ______________________
-- **Portfolio:** ______________________
-
 <div align="center">
 
 *Open to internships, junior RTL / digital-design roles, and FPGA / AI-accelerator collaborations.*
