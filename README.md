@@ -29,7 +29,6 @@ specification to post-route sign-off.*
 - [Toolchain](#toolchain)
 - [Journey](#journey)
 - [Currently Exploring](#currently-exploring)
-- [Contact](#contact)
 
 ---
 
