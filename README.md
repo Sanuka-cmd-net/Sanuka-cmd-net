@@ -1,174 +1,82 @@
 <div align="center">
 
+![Native Terminal](https://gitascii.com/api/Sanuka-cmd-net?preset=1&template=native)
+
 # Sanuka Nethmira Amarasekara
 
-### Digital IC / RTL Design Engineer
-**CPU Microarchitecture · AI Accelerators · Networks-on-Chip · Memory Subsystems · FPGA Implementation**
+### FPGA / RTL Design Engineer
 
-*Designing, verifying and timing-closing silicon-ready hardware — from microarchitecture
-specification to post-route sign-off.*
+**Post-Quantum Cryptography · AI Hardware · RISC-V Microarchitecture**
 
-[![Flagship](https://img.shields.io/badge/flagship-LOTUS%20OMNI-blueviolet)](https://github.com/Sanuka-cmd-net/lotus-omni)
-[![Timing](https://img.shields.io/badge/timing-closed%20%40%2080%20MHz-success)](https://github.com/Sanuka-cmd-net/lotus-omni)
-[![RTL](https://img.shields.io/badge/RTL-SystemVerilog-blue)]()
-[![FPGA](https://img.shields.io/badge/FPGA-Xilinx%20Artix--7-orange)]()
-[![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/Sanuka-cmd-net/lotus-omni)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-connect-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sanuka-nethmira-amarasekara/)
+[![Website](https://img.shields.io/badge/Website-visit-111827)](https://sanukanethmiraamarasekara.space-z.ai/)
+![Open to work](https://img.shields.io/badge/open%20to-junior%20FPGA%20%2F%20RTL%20roles-success)
 
 </div>
 
 ---
 
-## Contents
-
-- [About](#about)
-- [Featured Project — LOTUS OMNI](#featured-project--lotus-omni)
-- [Technical Skills](#technical-skills)
-- [Breadth of Work](#breadth-of-work)
-- [Design & Verification Philosophy](#design--verification-philosophy)
-- [Toolchain](#toolchain)
-- [Journey](#journey)
-- [Currently Exploring](#currently-exploring)
-
----
-
 ## About
 
-I am a **self-taught digital design engineer** who builds complete hardware systems
-end-to-end. My focus is the intersection of **general-purpose CPU design** and
-**AI acceleration**: superscalar out-of-order RISC-V pipelines, systolic tensor engines,
-on-chip interconnects, and the memory hierarchies that feed them.
+I am a Software Engineering undergraduate from Sri Lanka and a self-taught digital design engineer. I build FPGA systems in Verilog and SystemVerilog, from reference model and RTL through verification and timing closure.
 
-Everything I publish is **real, tool-proven hardware** — synthesised, simulated and
-timing-closed with Xilinx Vivado, and documented to tape-out standard (per-module
-mathematics, worked numerical examples, and full fix histories).
+## Featured Projects
 
----
+### 🔐 [ML-KEM Core](https://github.com/Sanuka-cmd-net/mlkem-github): post-quantum key encapsulation (FIPS 203)
 
-## Featured Project — LOTUS OMNI
+KeyGen, Encaps and Decaps for ML-KEM-512, 768 and 1024 on one core with shared engines. Built with AI assistance.
 
-A 4-wide superscalar **out-of-order RISC-V (RV64I)** processor fused with a dual 8×8
-**systolic tensor accelerator** (BF16 / INT8), 2:4 structured sparsity, **TAGE** branch
-prediction, a 3-level cache hierarchy, and a congestion-aware **2-D mesh NoC** —
-implemented and **timing-closed @ 80 MHz** on a Xilinx Artix-7 FPGA.
+| NIST ACVP sample vectors | Clock | Resources (Artix-7) | ML-KEM-768 Decaps |
+|---|---|---|---|
+| **240 / 240** in simulation | 100 MHz | 12.5K LUT · 17 DSP · 12 BRAM | 0.42 ms |
 
-| Subsystem | Implementation |
+### 🧠 [Tiny-LLM-FPGA](https://github.com/Sanuka-cmd-net/tiny-llm-fpga): a transformer language model fully on-chip
+
+A 260K-parameter model in integer Verilog, with weights and KV cache in block RAM. No CPU and no external memory.
+
+| Correctness | Clock | Resources (Artix-7) | Speed |
+|---|---|---|---|
+| **64 / 64** tokens bit-exact | 100 MHz | 49.7K LUT · 543 DSP · 187 BRAM | ~15,400 cycles per token |
+
+### 🪷 [LOTUS OMNI](https://github.com/Sanuka-cmd-net/lotus-omni): out-of-order RISC-V CPU with a tensor unit
+
+A 4-wide RV64I core with register renaming, TAGE branch prediction, caches, a 2-D mesh network-on-chip and dual 8×8 systolic arrays (BF16 / INT8, 2:4 sparsity).
+
+| Tensor test | Clock | Resources (Artix-7) | Timing |
+|---|---|---|---|
+| **64 / 64** pass | 80 MHz | 55.4K LUT · 64 DSP · 17 BRAM | WNS +0.141 ns, 0 failing endpoints |
+
+> All results come from simulation and Vivado implementation. These designs have not yet run on a physical board.
+
+## Skills
+
+| Area | Experience |
 |---|---|
-| Front-end | 16-wide fetch · L1I · TAGE (bimodal + T1–T3 + BTB + GHR-snapshot FIFO) |
-| OoO core | Checkpointed renamer (8 snapshots) · partitioned RS · 32-entry ROB · 128×64b 8R/4W PRF |
-| Execution | 4 issue ports: ALU · Branch · AGU/LSQ · Tensor/CSR · 4-port CDB |
-| Memory | L1I + write-back L1D (full 512-bit line) + PLRU L2 · stride prefetcher |
-| Tensor | Dual 8×8 outer-product systolic arrays (BF16+INT8) · 2:4 sparsity · CPU-priority arbiter |
-| Interconnect | 5-port XY-mesh NoC · credit-based flow gates · PID throttle |
+| **RTL design** | Verilog, SystemVerilog, FSMs, pipelining, latch-free synthesizable coding |
+| **CPU architecture** | Out-of-order execution, renaming, reorder buffer, branch prediction, caches |
+| **AI hardware** | Systolic arrays, BF16 / INT8 arithmetic, sparsity, integer transformer inference |
+| **Cryptography hardware** | ML-KEM, Keccak / SHA-3, NTT, modular arithmetic |
+| **Interconnect** | 2-D mesh NoC, XY routing, credit-based flow control, AXI4-Lite |
+| **Verification** | Self-checking testbenches, Python reference models, SystemVerilog assertions |
+| **Implementation** | Vivado synthesis, place and route, static timing analysis, XDC constraints |
 
-| Result | Value |
-|---|---|
-| Timing | WNS **+0.141 ns** · **0 failing / 157,103 endpoints** |
-| Tensor | 8×8 MATMUL **PASS 64/64** (self-checking) |
-| Resources | 55.4k LUT · 38.2k FF · 17 BRAM · 64 DSP · **0 latches** |
+**Tools:** Vivado 2025.2 · XSim · Icarus Verilog · Python · Git
 
-🔗 [Repository](https://github.com/Sanuka-cmd-net/lotus-omni) ·
-[Architecture Document](https://github.com/Sanuka-cmd-net/lotus-omni/blob/main/Docs%20and%20Reports/Architecture.md)
+## How I Work
 
----
+1. **Reference model first.** Know the correct answer before writing the hardware.
+2. **Test block by block,** then test the whole system.
+3. **Treat timing as part of the design,** not a final clean-up step.
+4. **Report limits honestly,** including what has not been tested.
 
-## Technical Skills
+## Research
 
-### RTL & Digital Design
-- Large-scale **SystemVerilog** RTL: 30+ module SoC integration, parameterised & reusable IP
-- Synchronous FSM design, deep pipelining, hazard detection & resolution
-- **Latch-free, reset-disciplined, synthesis-clean** coding; CDC-free single-clock design
-- Multi-port RAMs (BRAM / LUTRAM / distributed), register-file design, FIFO/skid-buffer design
-
-### CPU Microarchitecture
-- **Superscalar out-of-order**: register renaming (RAT + free-list + checkpoints), reservation
-  stations, reorder buffer, physical register files, Common Data Bus broadcast
-- **Branch prediction**: TAGE geometric-history tables, BTB, GHR management, single-cycle
-  mispredict recovery via checkpointing
-- **Memory subsystems**: load-store queues, store-to-load forwarding (CAM), write-back /
-  write-allocate caches, PLRU replacement, stride prefetching, misalignment & exception handling
-
-### AI / Tensor Acceleration
-- **Systolic arrays**: outer-product broadcast & weight-stationary dataflows, local accumulation
-- **Numeric formats**: BF16 (exponent/mantissa pipeline, overflow/underflow/normalisation),
-  INT8 with AI-saturation; saturating MAC datapaths
-- **Structured sparsity** (2:4, NVIDIA-style) with metadata encoding; GEMM tiling & orchestration
-  FSMs; background DMA / memory arbitration
-
-### Interconnect & Networks-on-Chip
-- 2-D mesh **XY dimension-ordered routing** (deadlock-free), flit-based (HEAD/BODY/TAIL) protocols
-- Arbitration: fixed-priority, round-robin, one-hot; **credit-based flow control**
-- Congestion monitoring & **PID-style global throttling** (QoS)
-
-### Arithmetic & Datapath Engineering
-- Adders / multipliers / sequential shift-subtract **dividers**; saturating accumulators
-- **DSP48 mapping & packing** (synchronous reset for SR inference); pipelined arithmetic for
-  timing closure; operand isolation for low power
-
-### Verification & Quality
-- **Self-checking testbenches** with automated pass/fail; directed + concurrent scalar/tensor tests
-- **SystemVerilog Assertions / formal-style protocol proofs** (mutex, no-stale-data, handshake)
-- Report-driven sign-off: synthesis, utilisation, DRC, timing-summary review
-
-### Implementation & Timing Closure
-- Vivado **synthesis → place-and-route → STA**; OOC methodology
-- Closure techniques: pipeline-register insertion, arithmetic decoupling, **registered
-  arbitration**, critical-path budgeting
-- Resource inference control (BRAM vs LUTRAM vs DSP), XDC constraints, latch/lint cleanup
+**Preprint (Zenodo, 2026):** [A Scalable 5 kW Microwave Discharge Plasma (MDPP) Source for Next-Generation EUV Lithography](https://doi.org/10.5281/zenodo.24128822). A concept proposal for further modelling and experiment.
 
 ---
-
-## Breadth of Work
-
-| Domain | Representative work |
-|---|---|
-| CPU microarchitecture | OoO/superscalar pipelines · renaming · ROB/RS · TAGE |
-| AI acceleration | Systolic arrays · BF16/INT8 MACs · sparsity engines · GEMM tiling |
-| Interconnect | 2-D mesh NoC · flit protocols · credit-based flow control |
-| Memory | L1/L2 caches · write-back policies · prefetchers · arbiters |
-| Verification | Self-checking testbenches · SVA/formal assertions |
-| Implementation | Synthesis · P&R · STA · timing closure · DSP/BRAM/LUTRAM inference |
-
----
-
-## Design & Verification Philosophy
-
-1. **Verify first.** Every block ships with a self-checking testbench or formal assertions.
-2. **Close timing by design.** Critical paths are budgeted and registered, not fixed after the fact.
-3. **Document like tape-out.** Each module carries its mathematics, a worked example and a fix history.
-4. **Build for silicon.** FPGA is the prototype; the RTL remains ASIC-portable.
-
----
-
-## Toolchain
-
-Xilinx Vivado 2025.2 (synthesis / implementation / STA) · XSim · SystemVerilog ·
-Git / GitHub · Mermaid & draw.io for architecture documentation
-
----
-
-## Journey
-
-| Period | Milestone |
-|---|---|
-| 2025 | Began self-study of RISC-V ISA and digital design |
-| 2025–26 | Built front-end, OoO back-end, memory hierarchy, tensor subsystem |
-| 2026 | Timing-closed @ 80 MHz · tensor verified 64/64 |
-| 2026 | Open-sourced LOTUS OMNI with full documentation and reports |
-
----
-
-## Currently Exploring
-
-- Decoder-driven tensor issue (compiler → tensor ISA)
-- Multi-outstanding tensor memory and a pipelined arbiter
-- 2→4 issue scaling and multi-core NoC topologies
-
----
-
-
 
 <div align="center">
 
-*Open to internships, junior RTL / digital-design roles, and FPGA / AI-accelerator collaborations.*
+**Open to junior RTL / FPGA roles, internships and collaborations. Remote or relocation.**
 
 </div>
